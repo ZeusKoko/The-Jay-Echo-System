@@ -1,0 +1,8 @@
+{
+  "name": "The Jay Ecosystem",
+  "description": "Corporate website foundation for The Jay Ecosystem, uniting Jay Media, JayCares, and JayLinks Networks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ============================================================================
+   THE JAY ECOSYSTEM — CENTRAL COLOR & THEME SYSTEM
+   Edit color values here to customize the umbrella brand and each venture.
+   ============================================================================ */
+
+:root,
+[data-theme="umbrella"] {
+  --surface-page: #ffffff;
+  --surface-subtle: #f4f6fa;
+  --surface-card: #ffffff;
+  --surface-contrast: #0f1f3d;
+
+  --text-primary: #0f1f3d;
+  --text-secondary: #475569;
+  --text-on-contrast: #ffffff;
+  --text-muted-on-contrast: #cbd5e1;
+
+  --border-subtle: #e2e8f0;
+  --border-contrast: #1e355e;
+
+  --hero-bg: #0f1f3d;
+  --hero-text: #ffffff;
+  --hero-muted: #cbd5e1;
+
+  --accent-primary: #d14326;
+  --accent-hover: #b8371d;
+  --accent-on-accent: #ffffff;
+  --accent-soft: #fff1ee;
+  --accent-text: #b8371d;
+  --focus-ring: #d14326;
+}
+
+[data-theme="media"] {
+  --surface-page: #ffffff;
+  --surface-subtle: #f5f5f4;
+  --surface-card: #ffffff;
+  --surface-contrast: #0b0b0c;
+
+  --text-primary: #111113;
+  --text-secondary: #52525b;
+  --text-on-contrast: #ffffff;
+  --text-muted-on-contrast: #d4d4d8;
+
+  --border-subtle: #e4e4e7;
+  --border-contrast: #27272a;
+
+  --hero-bg: #0b0b0c;
+  --hero-text: #ffffff;
+  --hero-muted: #d4d4d8;
+
+  --accent-primary: #f97316;
+  --accent-hover: #ea580c;
+  --accent-on-accent: #0b0b0c;
+  --accent-soft: #fff7ed;
+  --accent-text: #c2410c;
+  --focus-ring: #c2410c;
+}
+
+[data-theme="cares"] {
+  --surface-page: #ffffff;
+  --surface-subtle: #f0f9f8;
+  --surface-card: #ffffff;
+  --surface-contrast: #0f2942;
+
+  --text-primary: #0f2942;
+  --text-secondary: #475569;
+  --text-on-contrast: #ffffff;
+  --text-muted-on-contrast: #cbd5e1;
+
+  --border-subtle: #d8eae8;
+  --border-contrast: #1b4266;
+
+  --hero-bg: #0f766e;
+  --hero-text: #ffffff;
+  --hero-muted: #ccfbf1;
+
+  --accent-primary: #d44529;
+  --accent-hover: #b5361e;
+  --accent-on-accent: #ffffff;
+  --accent-soft: #fff0ed;
+  --accent-text: #0f766e;
+  --focus-ring: #0f766e;
+}
+
+[data-theme="links"] {
+  --surface-page: #ffffff;
+  --surface-subtle: #f0f6ff;
+  --surface-card: #ffffff;
+  --surface-contrast: #0a192f;
+
+  --text-primary: #0a192f;
+  --text-secondary: #475569;
+  --text-on-contrast: #ffffff;
+  --text-muted-on-contrast: #bfdbfe;
+
+  --border-subtle: #dbeafe;
+  --border-contrast: #1e3a5f;
+
+  --hero-bg: #1d4ed8;
+  --hero-text: #ffffff;
+  --hero-muted: #dbeafe;
+
+  --accent-primary: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-on-accent: #ffffff;
+  --accent-soft: #eff6ff;
+  --accent-text: #1d4ed8;
+  --focus-ring: #1d4ed8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
