@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { RotateCcw } from 'lucide-react';
-import { REPLAY_INTRO_EVENT } from '@/components/IntroCurtain';
+import { REPLAY_INTRO_EVENT } from '@/components/EcosystemHero';
 import { siteContent } from '@/content/site-content';
 
 export function Footer() {

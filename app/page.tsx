@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/Button';
-import { IntroCurtain } from '@/components/IntroCurtain';
+import { EcosystemHero } from '@/components/EcosystemHero';
 import { PageShell } from '@/components/PageShell';
 import { SectionHeading } from '@/components/SectionHeading';
 import { siteContent } from '@/content/site-content';
@@ -28,28 +28,32 @@ export default function HomePage() {
 
   return (
     <PageShell theme="umbrella" showSwissGrid>
-      <IntroCurtain />
+      {/* 1. Opening Full-Screen Overlay -> Permanent Split Swiss Hero */}
+      <EcosystemHero />
 
-      {/* 1. Large Swiss Editorial Hero */}
-      <section className="pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      {/* 2. Below-the-Fold Editorial Proposition & Explore CTA */}
+      <section
+        id="vision-intro"
+        className="border-b border-[var(--border-subtle)] py-16 sm:py-20"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium tracking-wide text-[var(--accent-text)] sm:text-sm">
-            {hero.kicker}
-          </p>
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <p className="text-xs font-medium tracking-wide text-[var(--accent-text)] sm:text-sm">
+                {hero.kicker}
+              </p>
+              <h2 className="font-display text-[clamp(2.25rem,4.8vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]">
+                {hero.headlineLead}{' '}
+                <span className="text-[var(--accent-primary)]">
+                  {hero.headlineAccent}
+                </span>
+              </h2>
+            </div>
 
-          <h1 className="mt-5 max-w-5xl font-display text-[clamp(2.65rem,6vw,4.85rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--text-primary)]">
-            {hero.headlineLead}{' '}
-            <span className="text-[var(--accent-primary)]">
-              {hero.headlineAccent}
-            </span>
-          </h1>
-
-          <div className="mt-8 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg lg:col-span-6">
-              {hero.intro}
-            </p>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 lg:col-span-6 lg:justify-end">
+            <div className="space-y-6 lg:col-span-5">
+              <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+                {hero.intro}
+              </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Button href={hero.primaryCta.href} variant="primary" size="lg">
                   <span>{hero.primaryCta.label}</span>
@@ -63,37 +67,13 @@ export default function HomePage() {
                   {hero.secondaryCta.label}
                 </Button>
               </div>
-
-              <a
-                href="#ecosystem-bento"
-                className="hidden items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] xl:inline-flex"
-              >
-                <span>{hero.scrollHint}</span>
-                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] sm:mt-12">
-            <div className="relative aspect-[16/9] w-full sm:aspect-[21/10]">
-              <Image
-                src={hero.imageSrc}
-                alt={hero.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1152px"
-                className="object-cover"
-              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. 01 · Bento-Style Division Showcase */}
-      <section
-        id="ecosystem-bento"
-        className="border-t border-[var(--border-subtle)] py-16 sm:py-20 lg:py-24"
-      >
+      {/* 3. 01 · Bento-Style Division Showcase */}
+      <section id="ecosystem-bento" className="py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
           <SectionHeading
             kicker={bentoSection.kicker}
@@ -278,7 +258,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. 02 · Connecting Narrative Strip */}
+      {/* 4. 02 · Connecting Narrative Strip */}
       <section className="border-y border-[var(--border-subtle)] bg-[var(--surface-card)]/80 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -312,7 +292,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. 03 · Selected Project Photography */}
+      {/* 5. 03 · Selected Project Photography */}
       <section className="py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -375,7 +355,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. 04 · Contact Call to Action */}
+      {/* 6. 04 · Contact Call to Action */}
       <section className="pb-16 sm:pb-20 lg:pb-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-8 rounded-2xl bg-[var(--surface-contrast)] p-8 text-[var(--text-on-contrast)] sm:p-12 lg:flex-row lg:items-center">

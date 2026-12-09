@@ -37,14 +37,13 @@ Every page shares identical navigation structure, spacing rhythm, typography, an
 | `cares` | Soft White (`#FFFFFF`) & Teal tint (`#F0F9F8`) | Deep Navy (`#0F2942`) & Teal (`#0F766E`) | Warm Coral (`#D44529`) |
 | `links` | Crisp White (`#FFFFFF`) & Ice Blue tint (`#F0F6FF`) | Deep Navy (`#0A192F`) | Cobalt Blue (`#1D4ED8`) |
 
-### Choreographed Intro Sequence (`components/IntroCurtain.tsx`)
+### Opening Overlay to Permanent Split Hero (`components/EcosystemHero.tsx`)
 Runs automatically on every homepage load and page reload:
-1. **Blank Canvas** — Opens on the off-white Swiss grid canvas.
-2. **Wordmark Lockup** — Reveals `The Jay Ecosystem` in tight-tracked display typography.
-3. **Multi-Directional Photo Mosaic** — Transitions into three independent GPU-composited photography tracks (vertical track gliding down, upper horizontal strip moving left, lower horizontal strip moving right).
-4. **Curtain Exit** — Lifts cleanly into the live Homepage.
+1. **Full-Screen Off-White Opening Screen** — Covers the viewport (hiding the header initially) on a blank `#F9F8F5` Swiss grid canvas before revealing the oversized `The Jay Ecosystem` wordmark centered on screen.
+2. **Slide Left + Permanent Business Grid** — The wordmark glides smoothly into the left hero panel (standing alone for clean typographic focus) as the header reveals and three continuous GPU-composited photography tracks from Jay Media, JayCares, and JayLinks Networks settle permanently on the right (vertical down, horizontal left, horizontal right).
+3. **Editorial Proposition Below the Fold** — Scrolling beneath the split hero introduces `One Vision. Three Ventures.`, the Explore CTA, the Bento division showcase, and curated project photography.
 
-Visitors can dismiss immediately via **Skip Intro** or `Escape`, honor `prefers-reduced-motion` automatically, or trigger a preview anytime from **Replay Intro** in the footer.
+Visitors can skip immediately via **Skip Intro** or `Escape`, honor `prefers-reduced-motion` automatically, or replay the transition anytime from **Replay Intro** in the footer.
 
 ---
 
@@ -81,11 +80,11 @@ All copy, links, and media paths are decoupled from page components so updates h
 │   ├── BusinessCard.tsx       # Venture overview card with accent strip & explore link
 │   ├── Button.tsx             # Polymorphic button / Next.js Link primitive
 │   ├── ContactForm.tsx        # Client-validated enquiry form with ?business= pre-selection
+│   ├── EcosystemHero.tsx      # Centered Swiss wordmark transitioning into permanent split hero
 │   ├── Footer.tsx             # 7-page footer, contact links, socials & Replay Intro control
 │   ├── Header.tsx             # 3-zone top bar with Businesses dropdown & mobile drawer
-│   ├── Hero.tsx               # Reusable page hero with single H1 and optional media slot
+│   ├── Hero.tsx               # Reusable subpage hero with single H1 and optional media slot
 │   ├── ImagePlaceholder.tsx   # Lazy-loaded Next.js Image with neutral placeholder fallback
-│   ├── IntroCurtain.tsx       # Swiss wordmark & multi-directional mosaic intro overlay
 │   ├── PageShell.tsx          # Scoped data-theme wrapper & optional Swiss hairline grid
 │   ├── PortfolioGrid.tsx      # Responsive gallery grid for media, outreach & installations
 │   └── SectionHeading.tsx     # Consistent editorial kicker, heading & description
