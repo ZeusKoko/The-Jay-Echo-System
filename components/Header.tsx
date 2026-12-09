@@ -64,15 +64,13 @@ export function Header() {
       </a>
 
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:h-[72px] sm:px-6 lg:px-8">
-        {/* Zone 1: Brand Wordmark Placeholder */}
+        {/* Zone 1: Clean Swiss Brand Wordmark */}
         <Link
           href="/"
+          title={`${siteContent.brand.name} (${siteContent.brand.logoPlaceholderLabel})`}
           className="font-display text-base font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 sm:text-lg"
         >
-          {siteContent.brand.name}{' '}
-          <span className="font-normal text-[var(--text-secondary)]">
-            · {siteContent.brand.logoPlaceholderLabel}
-          </span>
+          {siteContent.brand.name}
         </Link>
 
         {/* Zone 2: Desktop Primary Navigation */}

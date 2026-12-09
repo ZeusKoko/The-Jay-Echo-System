@@ -12,8 +12,8 @@
 
 :root,
 [data-theme="umbrella"] {
-  --surface-page: #ffffff;
-  --surface-subtle: #f4f6fa;
+  --surface-page: #f9f8f5;
+  --surface-subtle: #f1efe9;
   --surface-card: #ffffff;
   --surface-contrast: #0f1f3d;
 
@@ -22,12 +22,13 @@
   --text-on-contrast: #ffffff;
   --text-muted-on-contrast: #cbd5e1;
 
-  --border-subtle: #e2e8f0;
+  --border-subtle: #e3e0d8;
   --border-contrast: #1e355e;
+  --grid-hairline: rgba(15, 31, 61, 0.065);
 
-  --hero-bg: #0f1f3d;
-  --hero-text: #ffffff;
-  --hero-muted: #cbd5e1;
+  --hero-bg: #f9f8f5;
+  --hero-text: #0f1f3d;
+  --hero-muted: #475569;
 
   --accent-primary: #d14326;
   --accent-hover: #b8371d;
@@ -50,6 +51,7 @@
 
   --border-subtle: #e4e4e7;
   --border-contrast: #27272a;
+  --grid-hairline: rgba(17, 17, 19, 0.05);
 
   --hero-bg: #0b0b0c;
   --hero-text: #ffffff;
@@ -76,6 +78,7 @@
 
   --border-subtle: #d8eae8;
   --border-contrast: #1b4266;
+  --grid-hairline: rgba(15, 41, 66, 0.05);
 
   --hero-bg: #0f766e;
   --hero-text: #ffffff;
@@ -102,6 +105,7 @@
 
   --border-subtle: #dbeafe;
   --border-contrast: #1e3a5f;
+  --grid-hairline: rgba(10, 25, 47, 0.05);
 
   --hero-bg: #1d4ed8;
   --hero-text: #ffffff;
@@ -143,6 +147,65 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
+}
+
+/* ============================================================================
+   SWISS INTRO CURTAIN & MULTI-DIRECTIONAL MOSAIC ANIMATIONS
+   GPU-composited transform & opacity animations only.
+   ============================================================================ */
+
+@keyframes jay-wordmark-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes jay-mosaic-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes jay-mosaic-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes jay-mosaic-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-jay-wordmark {
+  animation: jay-wordmark-enter 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mosaic-down {
+  animation: jay-mosaic-down 18s linear infinite;
+}
+
+.animate-mosaic-left {
+  animation: jay-mosaic-left 20s linear infinite;
+}
+
+.animate-mosaic-right {
+  animation: jay-mosaic-right 22s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

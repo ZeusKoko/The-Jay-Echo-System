@@ -30,7 +30,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   outline:
     'bg-transparent text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)]',
   'outline-hero':
-    'bg-transparent text-[var(--hero-text)] border border-white/35 hover:bg-white/10',
+    'bg-transparent text-[var(--hero-text)] border border-current/30 hover:bg-current/10',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

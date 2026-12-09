@@ -29,7 +29,7 @@ export function Hero({
   image,
 }: HeroProps) {
   return (
-    <section className="bg-[var(--hero-bg)] text-[var(--hero-text)]">
+    <section className="border-b border-[var(--border-subtle)] bg-[var(--hero-bg)] text-[var(--hero-text)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div
           className={
