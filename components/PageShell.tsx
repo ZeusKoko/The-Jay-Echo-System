@@ -6,12 +6,14 @@ import type { ThemeId } from '@/content/site-content';
 export interface PageShellProps {
   theme?: ThemeId;
   showSwissGrid?: boolean;
+  showHeader?: boolean;
   children: ReactNode;
 }
 
 export function PageShell({
   theme = 'umbrella',
   showSwissGrid = theme === 'umbrella',
+  showHeader = true,
   children,
 }: PageShellProps) {
   return (
@@ -34,7 +36,16 @@ export function PageShell({
       ) : null}
 
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Header />
+        {showHeader ? (
+          <Header />
+        ) : (
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-on-accent)]"
+          >
+            Skip to main content
+          </a>
+        )}
         <main id="main-content" className="flex-1">
           {children}
         </main>

@@ -27,7 +27,7 @@ export default function HomePage() {
   const linksBusiness = siteContent.businesses[2];
 
   return (
-    <PageShell theme="umbrella" showSwissGrid>
+    <PageShell theme="umbrella" showSwissGrid showHeader={false}>
       {/* 1. Opening Full-Screen Overlay -> Permanent Split Swiss Hero */}
       <EcosystemHero />
 

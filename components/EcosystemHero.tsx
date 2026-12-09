@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { siteContent } from '@/content/site-content';
@@ -9,6 +10,11 @@ import { siteContent } from '@/content/site-content';
 type HeroStage = 'blank' | 'wordmark' | 'settled';
 
 export const REPLAY_INTRO_EVENT = 'jay:replay-intro';
+
+function snapScrollToTop() {
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
 
 export function EcosystemHero() {
   const [stage, setStage] = useState<HeroStage>('blank');
@@ -21,11 +27,16 @@ export function EcosystemHero() {
 
   const settleNow = useCallback(() => {
     clearTimers();
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    snapScrollToTop();
     setStage('settled');
   }, [clearTimers]);
 
   const startTransition = useCallback(() => {
     clearTimers();
+    snapScrollToTop();
 
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -38,7 +49,10 @@ export function EcosystemHero() {
 
     setStage('blank');
     const t1 = window.setTimeout(() => setStage('wordmark'), 320);
-    const t2 = window.setTimeout(() => setStage('settled'), 1550);
+    const t2 = window.setTimeout(() => {
+      snapScrollToTop();
+      setStage('settled');
+    }, 1550);
     timersRef.current = [t1, t2];
   }, [clearTimers]);
 
@@ -57,7 +71,7 @@ export function EcosystemHero() {
     }, 0);
 
     function handleReplay() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      snapScrollToTop();
       startTransition();
     }
 
@@ -70,7 +84,10 @@ export function EcosystemHero() {
   }, [clearTimers, startTransition]);
 
   useEffect(() => {
-    if (stage === 'settled') return undefined;
+    if (stage === 'settled') {
+      snapScrollToTop();
+      return undefined;
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -174,22 +191,61 @@ export function EcosystemHero() {
           aria-label="The Jay Ecosystem hero"
           className="relative overflow-hidden border-b border-[var(--border-subtle)]"
         >
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-            <div className="grid min-h-[540px] grid-cols-1 gap-5 sm:min-h-[600px] lg:h-[calc(100svh-136px)] lg:max-h-[740px] lg:grid-cols-12">
-              {/* Left Column: Settled Swiss Wordmark Alone */}
-              <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-7 sm:p-10 lg:col-span-5">
-                <p className="text-xs font-medium tracking-wide text-[var(--text-secondary)]">
-                  Jay Media · JayCares · JayLinks Networks
-                </p>
+          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+            <div className="grid min-h-[540px] grid-cols-1 gap-5 md:h-[calc(100svh-48px)] md:min-h-[520px] md:max-h-[820px] md:grid-cols-12">
+              {/* Left Column: Minimal Inline Nav Top + Wordmark Alone Center */}
+              <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8 lg:p-10 md:col-span-5">
+                <nav
+                  aria-label="Primary navigation"
+                  className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs font-medium tracking-wide text-[var(--text-secondary)]"
+                >
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <Link
+                      href="/media/"
+                      className="py-1 transition-colors hover:text-[var(--accent-text)] hover:underline whitespace-nowrap"
+                    >
+                      Jay Media
+                    </Link>
+                    <span aria-hidden="true">·</span>
+                    <Link
+                      href="/cares/"
+                      className="py-1 transition-colors hover:text-[var(--accent-text)] hover:underline whitespace-nowrap"
+                    >
+                      JayCares
+                    </Link>
+                    <span aria-hidden="true">·</span>
+                    <Link
+                      href="/links/"
+                      className="py-1 transition-colors hover:text-[var(--accent-text)] hover:underline whitespace-nowrap"
+                    >
+                      JayLinks Networks
+                    </Link>
+                  </div>
 
-                <div className="my-12 flex items-center">
+                  <div className="flex items-center gap-x-3">
+                    <Link
+                      href="/about/"
+                      className="py-1 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)] hover:underline whitespace-nowrap"
+                    >
+                      About
+                    </Link>
+                    <Link
+                      href="/contact/"
+                      className="py-1 font-semibold text-[var(--accent-text)] transition-colors hover:underline whitespace-nowrap"
+                    >
+                      Contact
+                    </Link>
+                  </div>
+                </nav>
+
+                <div className="my-10 flex items-center md:my-0">
                   {stage === 'settled' ? (
                     <motion.div
                       layoutId="ecosystem-hero-wordmark"
                       layout="position"
                       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <h1 className="font-display text-[clamp(2.5rem,4.6vw,4.1rem)] font-bold leading-[0.96] tracking-[-0.04em] text-[var(--text-primary)]">
+                      <h1 className="font-display text-[clamp(2.35rem,4.5vw,4.1rem)] font-bold leading-[0.96] tracking-[-0.04em] text-[var(--text-primary)]">
                         {wordmark}
                       </h1>
                     </motion.div>
@@ -225,7 +281,7 @@ export function EcosystemHero() {
                   delay: 0.1,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="grid h-full min-h-[380px] grid-cols-1 gap-4 overflow-hidden lg:col-span-7 lg:grid-cols-12"
+                className="grid h-full min-h-[360px] grid-cols-1 gap-4 overflow-hidden md:col-span-7 md:grid-cols-12"
               >
                 {/* Track 1: Vertical Column Moving Down */}
                 <div className="relative hidden overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-contrast)] lg:col-span-5 lg:block">
@@ -249,7 +305,7 @@ export function EcosystemHero() {
                 </div>
 
                 {/* Tracks 2 & 3: Stacked Horizontal Rows Moving Left & Right */}
-                <div className="flex h-full flex-col gap-4 overflow-hidden lg:col-span-7">
+                <div className="flex h-full flex-col gap-4 overflow-hidden md:col-span-12 lg:col-span-7">
                   {/* Upper Row: Moving Left */}
                   <div className="relative flex-1 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)]">
                     <div className="animate-mosaic-left flex h-full w-max items-stretch gap-3 py-3 pl-3 pr-0">
@@ -257,7 +313,7 @@ export function EcosystemHero() {
                         (tile, idx) => (
                           <div
                             key={`${tile.src}-top-${idx}`}
-                            className="relative h-full min-h-[165px] w-52 shrink-0 overflow-hidden rounded-xl sm:w-64"
+                            className="relative h-full min-h-[155px] w-52 shrink-0 overflow-hidden rounded-xl sm:w-64"
                           >
                             <Image
                               src={tile.src}
@@ -282,7 +338,7 @@ export function EcosystemHero() {
                       ].map((tile, idx) => (
                         <div
                           key={`${tile.src}-bot-${idx}`}
-                          className="relative h-full min-h-[165px] w-52 shrink-0 overflow-hidden rounded-xl sm:w-64"
+                          className="relative h-full min-h-[155px] w-52 shrink-0 overflow-hidden rounded-xl sm:w-64"
                         >
                           <Image
                             src={tile.src}

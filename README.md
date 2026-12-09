@@ -40,7 +40,7 @@ Every page shares identical navigation structure, spacing rhythm, typography, an
 ### Opening Overlay to Permanent Split Hero (`components/EcosystemHero.tsx`)
 Runs automatically on every homepage load and page reload:
 1. **Full-Screen Off-White Opening Screen** — Covers the viewport (hiding the header initially) on a blank `#F9F8F5` Swiss grid canvas before revealing the oversized `The Jay Ecosystem` wordmark centered on screen.
-2. **Slide Left + Permanent Business Grid** — The wordmark glides smoothly into the left hero panel (standing alone for clean typographic focus) as the header reveals and three continuous GPU-composited photography tracks from Jay Media, JayCares, and JayLinks Networks settle permanently on the right (vertical down, horizontal left, horizontal right).
+2. **Slide Left + Permanent Business Grid** — The wordmark glides smoothly into the left hero panel (standing alone beneath crisp inline links to Jay Media, JayCares, JayLinks Networks, About, and Contact) while three continuous GPU-composited photography tracks from the ventures settle permanently on the right (vertical down, horizontal left, horizontal right).
 3. **Editorial Proposition Below the Fold** — Scrolling beneath the split hero introduces `One Vision. Three Ventures.`, the Explore CTA, the Bento division showcase, and curated project photography.
 
 Visitors can skip immediately via **Skip Intro** or `Escape`, honor `prefers-reduced-motion` automatically, or replay the transition anytime from **Replay Intro** in the footer.
